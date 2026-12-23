@@ -1,0 +1,25 @@
+# AI Playground
+
+Google Colab（Gemini AI Pro 利用可能）を使って、LLM などのモデルを自分の手で実装しながら勉強するためのリポジトリです。
+
+## 教材一覧
+
+| No. | 題材 | ノートブック | 内容 |
+| --- | --- | --- | --- |
+| 00 | LLM の基礎知識（PyTorch 入門） | [llm_fundamentals.ipynb](00_llm_fundamentals/llm_fundamentals.ipynb) | テンソル `(B, T, C)`、自動微分・勾配降下法、`nn.Linear`/`GELU`、`Embedding`、`softmax`/`Cross-Entropy`、最小の Bigram 言語モデル |
+| 01 | 基本の LLM（ミニ GPT） | [basic_transformer_llm.ipynb](01_basic_llm/basic_transformer_llm.ipynb) | Hugging Face のオープンデータ（`roneneldan/TinyStories`）を使い、Decoder-only Transformer を PyTorch でスクラッチ実装・学習・生成する |
+
+## ロードマップ
+
+LLM の個人開発（基礎実装 → オープンモデルの改造・ポストトレーニング → 独自アーキテクチャ設計）に向けた全体ロードマップは [ROADMAP.md](ROADMAP.md) を参照してください。
+
+## Google Colab での実行方法
+
+1. Google Colab を開く（<https://colab.research.google.com/>）
+2. 「アップロード」から `.ipynb` ファイルを選択（または GitHub に push した場合は GitHub タブから開く）
+3. メニューの **ランタイム → ランタイムのタイプを変更 → GPU（T4 など）** を選択
+4. ノートブックの上から順にセルを実行し、解説や途中の可視化を確認しながら進める
+
+## リポジトリ方針
+
+AI エージェント向けの方針・規約は [AGENTS.md](AGENTS.md) を参照してください。
