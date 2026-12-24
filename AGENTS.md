@@ -26,14 +26,28 @@ ai-playground/
 ├── README.md
 ├── ROADMAP.md
 ├── 00_llm_fundamentals/
-│   └── llm_fundamentals.ipynb        # LLM 実装前の基礎知識（テンソル・勾配・NN・softmax など）
+│   └── llm_fundamentals.ipynb            # LLM 実装前の基礎知識（テンソル・勾配・NN・softmax など）
 ├── 01_basic_llm/
-│   └── basic_transformer_llm.ipynb   # Decoder-only Transformer のスクラッチ実装
-└── 02_tokenizer_bpe/
-    └── bpe_tokenizer.ipynb           # Byte-level BPE のスクラッチ実装と日英効率比較
+│   └── basic_transformer_llm.ipynb       # Decoder-only Transformer のスクラッチ実装
+├── 02_tokenizer_bpe/
+│   └── bpe_tokenizer.ipynb               # Byte-level BPE のスクラッチ実装と日英効率比較
+├── 03_modern_llm/
+│   └── modern_transformer_llm.ipynb      # RMSNorm / RoPE / SwiGLU / GQA / Weight Tying とアブレーション
+├── 04_training_basics/
+│   └── training_and_kv_cache.ipynb       # SDPA / AMP / 勾配累積 / Cosine LR / KV Cache
+├── 05_scaling_and_eval/
+│   └── scaling_and_eval.ipynb            # スケーリング則の直感と選択式タスク評価
+├── 06_sft_lora/
+│   └── sft_lora.ipynb                    # LoRA / QLoRA SFT と Prompt Masking
+├── 07_preference_tuning/
+│   └── preference_tuning_dpo.ipynb       # DPO Loss スクラッチ実装と LoRA 選好学習
+├── 08_abliteration_interp/
+│   └── interp_and_steering.ipynb         # Difference-in-Means / Steering Vector / 直交化
+└── 09_merging_and_data/
+    └── merging_and_synthetic_data.ipynb  # Linear / SLERP / TIES マージと合成データ処理
 ```
 
-新しい題材を追加する場合は、`02_.../`, `03_.../` のように番号を振って整理します。
+新しい題材を追加する場合は、`10_.../`, `11_.../` のように番号を振って整理します。
 
 ## 4. ノートブック作成ルール（`.ipynb`）
 
