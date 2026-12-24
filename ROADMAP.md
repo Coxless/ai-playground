@@ -22,7 +22,7 @@ Phase 5: 実用化（推論最適化・量子化・アプリ組み込み）
 
 ---
 
-## Phase 1: LLM の基礎をスクラッチで掴む（現在地）
+## Phase 1: LLM の基礎をスクラッチで掴む
 
 **ゴール**: 「テキスト → トークン → Transformer → Loss → 自己回帰生成」の全工程を自分のコードで説明できる。
 
@@ -38,15 +38,15 @@ Phase 5: 実用化（推論最適化・量子化・アプリ組み込み）
 
 ---
 
-## Phase 2: 現代的 LLM の標準アーキテクチャ & 高速化
+## Phase 2: 現代的 LLM の標準アーキテクチャ & 高速化（現在地）
 
 **ゴール**: Llama / Qwen / Gemma など現代のオープンモデルの設計図（config と modeling コード）が読めるようになる。
 
-| 教材案 | 学ぶこと |
-| --- | --- |
-| `03_modern_llm/` | **RMSNorm**（LayerNorm との違い）、**RoPE**（回転位置埋め込み）、**SwiGLU**（FFN）、**GQA**（Grouped-Query Attention）、**Weight Tying** |
-| `04_training_basics/` | **FlashAttention**（`F.scaled_dot_product_attention`）、**Mixed Precision（bf16/fp16）**、勾配累積（Gradient Accumulation）、Cosine LR Scheduler、Gradient Clipping、**KV Cache** による高速生成 |
-| `05_scaling_and_eval/` | パラメータ数・データ量・計算量の関係（スケーリング則の直感）、Perplexity 以外のベンチマーク評価（簡単な選択問題やタスク正答率） |
+| 教材 | 学ぶこと | 完了の目安 |
+| --- | --- | --- |
+| `03_modern_llm/` | **RMSNorm**（LayerNorm との違い）、**RoPE**（回転位置埋め込み）、**SwiGLU**（FFN）、**GQA**（Grouped-Query Attention）、**Weight Tying** | ✅ 作成済み（5 要素をスクラッチ実装しアブレーション比較） |
+| `04_training_basics/` | **FlashAttention**（`F.scaled_dot_product_attention`）、**Mixed Precision（bf16/fp16）**、勾配累積（Gradient Accumulation）、Cosine LR Scheduler、Gradient Clipping、**KV Cache** による高速生成 | 未作成 |
+| `05_scaling_and_eval/` | パラメータ数・データ量・計算量の関係（スケーリング則の直感）、Perplexity 以外のベンチマーク評価（簡単な選択問題やタスク正答率） | 未作成 |
 
 **重要ポイント**
 - ここから **「1 要素だけ変えて Loss・速度・メモリを比較する（アブレーション実験）」** 癖をつけると、後の独自アーキテクチャ開発が圧倒的に強くなります。

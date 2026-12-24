@@ -9,6 +9,7 @@ Google Colab（Gemini AI Pro 利用可能）を使って、LLM などのモデ�
 | 00 | LLM の基礎知識（PyTorch 入門） | [llm_fundamentals.ipynb](00_llm_fundamentals/llm_fundamentals.ipynb) | テンソル `(B, T, C)`、自動微分・勾配降下法、`nn.Linear`/`GELU`、`Embedding`、`softmax`/`Cross-Entropy`、最小の Bigram 言語モデル |
 | 01 | 基本の LLM（ミニ GPT） | [basic_transformer_llm.ipynb](01_basic_llm/basic_transformer_llm.ipynb) | Hugging Face のオープンデータ（`roneneldan/TinyStories`）を使い、Decoder-only Transformer を PyTorch でスクラッチ実装・学習・生成する |
 | 02 | BPE トークナイザー（スクラッチ実装） | [bpe_tokenizer.ipynb](02_tokenizer_bpe/bpe_tokenizer.ipynb) | Byte-level BPE をスクラッチ実装し、日英トークン効率・語彙サイズ実験、自作 BPE でのミニ GPT 学習まで体験する |
+| 03 | 現代的 LLM（Llama 型）& アブレーション | [modern_transformer_llm.ipynb](03_modern_llm/modern_transformer_llm.ipynb) | RMSNorm・RoPE・SwiGLU・GQA・Weight Tying をスクラッチ実装し、1 要素ずつ差し替えるアブレーション実験を行う |
 
 ## ロードマップ
 
