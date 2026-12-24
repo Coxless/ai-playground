@@ -38,15 +38,15 @@ Phase 5: 実用化（推論最適化・量子化・アプリ組み込み）
 
 ---
 
-## Phase 2: 現代的 LLM の標準アーキテクチャ & 高速化（現在地）
+## Phase 2: 現代的 LLM の標準アーキテクチャ & 高速化
 
 **ゴール**: Llama / Qwen / Gemma など現代のオープンモデルの設計図（config と modeling コード）が読めるようになる。
 
 | 教材 | 学ぶこと | 完了の目安 |
 | --- | --- | --- |
 | `03_modern_llm/` | **RMSNorm**（LayerNorm との違い）、**RoPE**（回転位置埋め込み）、**SwiGLU**（FFN）、**GQA**（Grouped-Query Attention）、**Weight Tying** | ✅ 作成済み（5 要素をスクラッチ実装しアブレーション比較） |
-| `04_training_basics/` | **FlashAttention**（`F.scaled_dot_product_attention`）、**Mixed Precision（bf16/fp16）**、勾配累積（Gradient Accumulation）、Cosine LR Scheduler、Gradient Clipping、**KV Cache** による高速生成 | 未作成 |
-| `05_scaling_and_eval/` | パラメータ数・データ量・計算量の関係（スケーリング則の直感）、Perplexity 以外のベンチマーク評価（簡単な選択問題やタスク正答率） | 未作成 |
+| `04_training_basics/` | **FlashAttention**（`F.scaled_dot_product_attention`）、**Mixed Precision（bf16/fp16）**、勾配累積（Gradient Accumulation）、Cosine LR Scheduler、Gradient Clipping、**KV Cache** による高速生成 | ✅ 作成済み（学習高速化・安定化と KV Cache 一致・速度比較） |
+| `05_scaling_and_eval/` | パラメータ数・データ量・計算量の関係（スケーリング則の直感）、Perplexity 以外のベンチマーク評価（簡単な選択問題やタスク正答率） | ✅ 作成済み（XS〜L スケーリング実験と選択式評価） |
 
 **重要ポイント**
 - ここから **「1 要素だけ変えて Loss・速度・メモリを比較する（アブレーション実験）」** 癖をつけると、後の独自アーキテクチャ開発が圧倒的に強くなります。
@@ -57,12 +57,12 @@ Phase 5: 実用化（推論最適化・量子化・アプリ組み込み）
 
 **ゴール**: ゼロから作らずに既存のオープンウェイトモデル（Qwen / Llama / Gemma 等）を自分の目的に合わせて改造・再学習できる。
 
-| 教材案 | 学ぶこと |
-| --- | --- |
-| `06_sft_lora/` | `transformers` + `peft` での **LoRA / QLoRA** による指示チューニング（SFT）。Chat Template とデータ品質の重要性 |
-| `07_preference_tuning/` | **DPO / ORPO / SimPO** などの選好学習（Preference Optimization）。望む回答・望まない回答のペアデータで挙動・口調・安全度合いを調整する |
-| `08_abliteration_interp/` | **Mechanistic Interpretability（機械論的解釈可能性）と表現工学**。モデル内部の活性（Residual Stream）を観察し、拒否方向（Refusal Direction）ベクトルを特定・直交化して**過剰な拒否を抑える（Abliteration）**手法や、Steering Vector で挙動をリアルタイム制御する実験 |
-| `09_merging_and_data/` | モデルマージ（Linear / SLERP / TIES）、合成データ（Synthetic Data）作成パイプライン、日本語継続事前学習（CPT）のコツ |
+| 教材 | 学ぶこと | 完了の目安 |
+| --- | --- | --- |
+| `06_sft_lora/` | `transformers` + `peft` での **LoRA / QLoRA** による指示チューニング（SFT）。Chat Template とデータ品質の重要性 | ✅ 作成済み（LoRA スクラッチ確認 + `peft` SFT + マスキング） |
+| `07_preference_tuning/` | **DPO / ORPO / SimPO** などの選好学習（Preference Optimization）。望む回答・望まない回答のペアデータで挙動・口調・安全度合いを調整する | ✅ 作成済み（DPO Loss スクラッチ + LoRA 学習・比較） |
+| `08_abliteration_interp/` | **Mechanistic Interpretability（機械論的解釈可能性）と表現工学**。モデル内部の活性（Residual Stream）を観察し、拒否方向（Refusal Direction）ベクトルを特定・直交化して**過剰な拒否を抑える（Abliteration）**手法や、Steering Vector で挙動をリアルタイム制御する実験 | ✅ 作成済み（無害な対比データで方向抽出・Steering・直交化を実装） |
+| `09_merging_and_data/` | モデルマージ（Linear / SLERP / TIES）、合成データ（Synthetic Data）作成パイプライン、日本語継続事前学習（CPT）のコツ | ✅ 作成済み（3 手法スクラッチ + 合成データフィルタ + CPT 整理） |
 
 > **安全・運用メモ**  
 > Abliteration やアライメント解除は「モデルの内部表現がどう振る舞いを決めているか」を学ぶ上で非常に面白いテーマです。実験・公開時は、違法行為や他者への実害につながる用途を避け、ローカル／個人検証および各モデルのライセンス遵守を徹底しましょう。
