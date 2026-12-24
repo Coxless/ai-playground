@@ -30,7 +30,7 @@ Phase 5: 実用化（推論最適化・量子化・アプリ組み込み）
 | --- | --- | --- |
 | `00_llm_fundamentals/` | テンソル `(B, T, C)`、自動微分・勾配降下法、`nn.Linear`/`GELU`、`Embedding`、`logits`/`softmax`/`Cross-Entropy`、Bigram モデル | ✅ 作成済み（CPU で数秒で完走） |
 | `01_basic_llm/` | Decoder-only Transformer、Causal Self-Attention、文字トークナイザー、AdamW、Loss 曲線、サンプリング | ✅ 作成済み（Colab で学習〜生成を通せる） |
-| `02_tokenizer_bpe/` | BPE（Byte-Pair Encoding）のスクラッチ実装、日本語/英語でのトークン効率・語彙サイズの違い | 自作 BPE で encode/decode とミニ GPT 学習ができる |
+| `02_tokenizer_bpe/` | BPE（Byte-Pair Encoding）のスクラッチ実装、日本語/英語でのトークン効率・語彙サイズの違い | ✅ 作成済み（自作 BPE で encode/decode・日英比較・ミニ GPT 学習まで完結） |
 
 **この段階で身につけたい感覚**
 - テンソル形状 `(B, T, C)` を頭の中で追える

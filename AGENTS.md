@@ -27,8 +27,10 @@ ai-playground/
 ├── ROADMAP.md
 ├── 00_llm_fundamentals/
 │   └── llm_fundamentals.ipynb        # LLM 実装前の基礎知識（テンソル・勾配・NN・softmax など）
-└── 01_basic_llm/
-    └── basic_transformer_llm.ipynb   # Decoder-only Transformer のスクラッチ実装
+├── 01_basic_llm/
+│   └── basic_transformer_llm.ipynb   # Decoder-only Transformer のスクラッチ実装
+└── 02_tokenizer_bpe/
+    └── bpe_tokenizer.ipynb           # Byte-level BPE のスクラッチ実装と日英効率比較
 ```
 
 新しい題材を追加する場合は、`02_.../`, `03_.../` のように番号を振って整理します。
